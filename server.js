@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PUERTO = process.env.PORT || 3000;
-const URL_ORIGEN = 'https://enlaparadave.com';
+const URL_ORIGEN = 'https://ws-prd.enlaparadave.com/api/tren/operacion?tliId=1';
 const CLAVE_ADMIN = process.env.CLAVE_TOKEN || 'ife2026'; // Clave para actualizar el token en internet
 let tokenActual = (process.env.TOKEN_IFE || '').trim();
 
