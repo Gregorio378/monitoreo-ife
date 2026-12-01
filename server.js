@@ -100,7 +100,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 3. Servir archivos de tu página web (index.html, style.css, script.js, imágenes)
-  let rutaArchivo = req.url === '/' ? '/index.html' : req.url.split('?');
+  let rutaArchivo = req.url === '/' ? '/index.html' : req.url.split('?')[0];
   const rutaCompleta = path.join(__dirname, path.normalize(rutaArchivo));
 
   if (!rutaCompleta.startsWith(__dirname)) {
