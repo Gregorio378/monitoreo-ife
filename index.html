@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto de Ferrocarriles del Estado (IFE)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Menú de navegación fijo -->
+    <header class="encabezado">
+        <div class="logo">(IFE) Información al Usuario</div>
+        <nav class="navegacion">
+            <a href="#inicio">Inicio</a>
+            <a href="#monitoreo">Monitoreo en Vivo</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#calculadora">Calculadora</a>
+            <a href="#horarios">Horarios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="hero-contenido">
+            <h1>Instituto de Ferrocarriles del Estado</h1>
+            <p>Conectando comunidades con eficiencia, rapidez y seguridad.</p>
+            <div class="hero-botones">
+                <a href="#monitoreo" class="boton-cta">Ver Trenes en Vivo</a>
+                <a href="#servicios" class="boton-secundario">Conocer servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema de Monitoreo en Tiempo Real -->
+    <section id="monitoreo" class="seccion-monitoreo">
+        <h2>Monitoreo de Trenes en Tiempo Real</h2>
+        <div class="panel-monitoreo">
+            <div class="controles-monitoreo">
+                <div class="info-sistema-vivo">
+                    <span class="badge-en-marcha">● Sistema Operativo (10 Unidades Activas)</span>
+                    <span class="subtexto-control">Haz clic en cualquier tren para ver su telemetría detallada</span>
+                </div>
+                <!--<button id="btn-velocidad" class="btn-simular" onclick="alternarVelocidad()">Velocidad: Normal (1x)</button>-->
+            </div>
+
+            <!-- Vía 1 -->
+            <div class="bloque-via">
+                <div class="cabecera-via">
+                    <h3>Vía 1: Sentido Cúa ➔ Caracas</h3>
+                    <span class="duracion-via">Duración total: 38 min</span>
+                </div>
+                <div class="mapa-ruta-contenedor">
+                    <div class="linea-base">
+                        <div id="trenes-ida" class="capa-trenes"></div>
+                    </div>
+                    <div id="estaciones-ida" class="estaciones-grid"></div>
+                </div>
+                <div id="tarjetas-ida" class="grid-flota"></div>
+            </div>
+
+            <hr class="separador-vias">
+
+            <!-- Vía 2 -->
+            <div class="bloque-via">
+                <div class="cabecera-via">
+                    <h3>Vía 2: Sentido Caracas ➔ Cúa</h3>
+                    <span class="duracion-via">Duración total: 38 min</span>
+                </div>
+                <div class="mapa-ruta-contenedor">
+                    <div class="linea-base">
+                        <div id="trenes-vuelta" class="capa-trenes"></div>
+                    </div>
+                    <div id="estaciones-vuelta" class="estaciones-grid"></div>
+                </div>
+                <div id="tarjetas-vuelta" class="grid-flota"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información al Usuario -->
+    <section id="servicios" class="seccion-info">
+        <h2>Información al Usuario</h2>
+        <div class="grid-informacion">
+            <div class="tarjeta-info">
+                <h3>Rutas Activas</h3>
+                <p>El sistema Ferroviario Caracas - Cúa (Tramo Ezequiel Zamora I): Conecta Caracas (estación Libertador Simón Bolívar), Charallave Norte (Generalísimo Francisco de Miranda), Charallave Sur (Don Simón Rodríguez) y Cúa (General Ezequiel Zamora).</p>
+            </div>
+
+            <div class="tarjeta-info">
+                <h3>Normas del Servicio</h3>
+                <ul class="lista-normas">
+                    <li><strong>Respetar la franja amarilla:</strong> Mantenerse detrás de la línea de seguridad en los andenes mientras se espera la llegada del tren.</li>
+                    <li><strong>Abordaje ordenado:</strong> Evitar empujar al momento de subir o bajar de los vagones.</li>
+                    <li><strong>Cuidado de menores:</strong> Mantener a los niños tomados de la mano en todo momento dentro de las instalaciones y andenes.</li>
+                    <li><strong>Paso individual:</strong> Utilizar las máquinas de validación (CAE) y torniquetes de forma estrictamente individual por persona.</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta-info">
+                <h3>Tarifas</h3>
+                <p>• Público General (Tarjeta SUVE Roja): Bs. 160,00.</p>
+                <p>• Estudiantes (Tarjeta SUVE Azul): Bs. 80,00.</p>
+                <p>• Adultos Mayores y Discapacidad (Tarjeta SUVE Amarilla): Exonerado (Bs. 0,00).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de Pasaje SUVE -->
+    <section id="calculadora" class="seccion-calculadora">
+        <h2>Calculadora de Pasaje SUVE</h2>
+        <div class="panel-calculadora">
+            <p class="instruccion-calc">Selecciona tu tipo de tarjeta e indica la cantidad de pasajes para calcular el total a pagar.</p>
+            <div class="form-calculadora">
+                <div class="grupo-input">
+                    <label for="tipo-tarjeta">Tipo de Tarjeta / Usuario:</label>
+                    <select id="tipo-tarjeta" onchange="calcularTarifa()">
+                        <option value="160">Público General (Tarjeta SUVE Roja) - Bs. 160,00</option>
+                        <option value="80">Estudiantes (Tarjeta SUVE Azul) - Bs. 80,00</option>
+                        <option value="0">Adultos Mayores / Discapacidad (Tarjeta SUVE Amarilla) - Exonerado</option>
+                    </select>
+                </div>
+
+                <div class="grupo-input">
+                    <label for="cantidad-pasajes">Cantidad de Pasajes:</label>
+                    <input type="number" id="cantidad-pasajes" value="1" min="1" oninput="calcularTarifa()">
+                </div>
+
+                <div class="resultado-caja">
+                    <span class="etiqueta-total">Total a Pagar:</span>
+                    <span id="resultado-total" class="monto-total">Bs. 160,00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horarios de Salida -->
+    <section id="horarios" class="seccion-horarios">
+        <h2>Horarios de Salida</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Estación Origen</th>
+                    <th>Estación Destino</th>
+                    <th>Primer Tren</th>
+                    <th>Último Tren</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Estación Cúa</td>
+                    <td>Estación Caracas</td>
+                    <td>04:30 AM</td>
+                    <td>10:00 PM</td>
+                </tr>
+                <tr>
+                    <td>Estación Caracas</td>
+                    <td>Estación Cúa</td>
+                    <td>05:00 AM</td>
+                    <td>11:00 PM</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Pie de página -->
+    <footer id="contacto" class="pie-pagina">
+        <p>© 2026 Instituto de Ferrocarriles del Estado. Correo: atencionalciudadano@ife.gob.ve. Pagina web: www.ife.gob.ve</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
