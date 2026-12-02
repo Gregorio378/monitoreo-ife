@@ -19,15 +19,18 @@ const TIPOS_MIME = {
 };
 
 const server = http.createServer(async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // 1. Permitir únicamente peticiones desde tu dominio oficial
+  const origenPermitido = 'https://monitoreo-ife.onrender.com';
+  res.setHeader('Access-Control-Allow-Origin', origenPermitido);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-IFE-Monitor');
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
     res.end();
     return;
   }
+
 
   // 1. Actualizar token en caliente (protegido con clave)
   if (req.url === '/api/token' && req.method === 'POST') {
@@ -57,8 +60,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 2. Obtener datos de los trenes
+  // 2. Obtener datos de los trenes (protegido contra acceso externo)
   if (req.url === '/api/trenes' && req.method === 'GET') {
+    const referer = req.headers['referer'] || '';
+    const llaveApp = req.headers['x-ife-monitor'] || '';
+
+    if (!referer.startsWith(origenPermitido) || llaveApp !== 'ife-oficial-2026') {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Acceso denegado: origen no autorizado' }));
+      return;
+    }
     if (!tokenActual) {
       res.writeHead(401, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Sin token', detalle: 'Haz clic en Actualizar Token.' }));
