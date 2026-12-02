@@ -69,11 +69,17 @@ function inicializarEstaciones() {
             nodo.className = 'nodo-estacion';
             nodo.style.left = `${porcentajePosicion}%`;
 
+            const esMovil = window.innerWidth <= 768;
+            const nombreMostrar = esMovil
+                ? estacion.nombre.replace('Charallave ', 'Ch. ')
+                : estacion.nombre;
+
             nodo.innerHTML = `
                 <div class="punto-estacion"></div>
-                <span class="nombre-estacion">${estacion.nombre}</span>
+                <span class="nombre-estacion">${nombreMostrar}</span>
                 <span class="tiempo-estacion">Km ${estacion.km.toFixed(1)}</span>
             `;
+
 
             contenedor.appendChild(nodo);
         });
