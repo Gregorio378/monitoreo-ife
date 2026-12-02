@@ -161,7 +161,7 @@ function analizarUbicacionExacta(kmActual, sentido, detenidoSeg) {
 
 
 
-// Procesa cada tren usando los campos exactos de EnLaParada
+// Procesa cada tren usando los campos de telemetría
 function procesarTrenAPI(trenAPI) {
     const esHaciaCaracas = trenAPI.sentido === 'HACIA_CARACAS' ||
         (trenAPI.haciaNombre || '').toLowerCase().includes('libertador');
@@ -335,7 +335,7 @@ function crearBotonToken() {
     btn.style.cssText = 'position: fixed; bottom: 18px; right: 18px; z-index: 9999; background: rgba(25, 30, 42, 0.92); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: all 0.2s;';
 
     btn.onclick = async () => {
-        const nuevoToken = prompt('Pega aquí el nuevo Token Bearer (eyJ...) copiado de En La Parada:');
+        const nuevoToken = prompt('Pega aquí el nuevo Token Bearer de acceso:');
         if (!nuevoToken || !nuevoToken.trim()) return;
 
         const clave = prompt('Ingresa la clave de administrador:');
