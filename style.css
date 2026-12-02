@@ -656,4 +656,65 @@ font-size: 1.5rem;
 font-weight: bold;
 color: #ff4d4d;
 }
-@media (max-width: 600px)
+
+/* === RESPONSIVO DEFINITIVO PARA TELÉFONOS === */
+@media (max-width: 768px) {
+    /* 1. Encabezado y menú compactos sin desbordes */
+    header, nav {
+        padding: 10px 8px !important;
+    }
+
+    nav ul, .nav-links {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px 12px !important;
+        font-size: 0.78rem !important;
+    }
+
+    /* 2. Dar margen suficiente a la vía para que no se corten Cúa ni Caracas */
+    .contenedor-via,
+    .linea-via {
+        margin-left: 28px !important;
+        margin-right: 28px !important;
+    }
+
+    /* 3. Evitar que se monten Charallave Sur y Charallave Norte */
+    .nombre-estacion {
+        font-size: 0.62rem !important;
+        line-height: 1.1 !important;
+        max-width: 52px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        text-align: center !important;
+        display: block !important;
+    }
+
+    .tiempo-estacion {
+        font-size: 0.56rem !important;
+        margin-top: 2px !important;
+    }
+
+    /* Trenes un poco más compactos en móvil */
+    .tren-etiqueta {
+        font-size: 0.6rem !important;
+        padding: 1px 4px !important;
+    }
+
+    /* 4. Tarjetas de telemetría en 1 sola columna limpia */
+    #tarjetas-ida,
+    #tarjetas-vuelta {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    /* 5. Botón de token más discreto para que no tape las tarjetas */
+    #btn-renovar-token {
+        bottom: 10px !important;
+        right: 10px !important;
+        padding: 6px 10px !important;
+        font-size: 0.68rem !important;
+        opacity: 0.75 !important;
+    }
+}
+
