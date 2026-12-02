@@ -195,7 +195,11 @@ function procesarTrenAPI(trenAPI) {
 async function sincronizarConServidor() {
     const badgeEstado = document.querySelector('.badge-en-marcha');
     try {
-        const respuesta = await fetch('/api/trenes');
+        const respuesta = await fetch('/api/trenes', {
+    headers: {
+        'X-IFE-Monitor': 'ife-oficial-2026'
+    }
+});
         const datos = await respuesta.json();
 
         if (!respuesta.ok) {
